@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/svg+xml" href="sello.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -13,44 +13,43 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Von Glumer">
 <title>Colegio Von Glumer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('vg-tema')}catch(e){}var m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function p(){document.documentElement.classList.toggle('oscuro',t==='oscuro'||(t!=='claro'&&!!m&&m.matches));}p();if(m&&m.addEventListener)m.addEventListener('change',p);})();</script>
 <style>
+@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url(lato-400-normal.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:italic;font-weight:400;font-display:swap;src:url(lato-400-italic.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url(lato-700-normal.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:italic;font-weight:700;font-display:swap;src:url(lato-700-italic.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:normal;font-weight:900;font-display:swap;src:url(lato-900-normal.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:italic;font-weight:900;font-display:swap;src:url(lato-900-italic.woff2) format('woff2');}
 :root{
-  color-scheme:light dark;
-  --amarillo:#F5C518;
+  color-scheme:light;
+  --azul:#1B3A8C; --oscuro:#0F2260; --amarillo:#F5C518; --dorado:#8B7335; --crema:#FBF6EE;
   --fondo:#FFFFFF; --relleno:#F4F6FB;
-  --titulo:#0F2260; --acento:#1B3A8C; --texto:#1C1C1E; --suave:#4A5163; --tenue:#7C8394;
+  --titulo:#1B3A8C; --acento:#1B3A8C; --texto:#1C1C1E; --suave:#4A5163; --tenue:#7C8394;
   --linea:rgba(15,34,96,.13); --press:rgba(27,58,140,.06);
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --fondo:#000000; --relleno:rgba(255,255,255,.08);
-    --titulo:#E8EDFF; --acento:#9DB8FF; --texto:#F2F3F7; --suave:#B4BACB; --tenue:#8C93A6;
-    --linea:rgba(255,255,255,.13); --press:rgba(255,255,255,.07);
-  }
+.oscuro{
+  color-scheme:dark;
+  --dorado:#CDB57A; --crema:rgba(255,255,255,.06);
+  --fondo:#000000; --relleno:rgba(255,255,255,.08);
+  --titulo:#AFC3FF; --acento:#9DB8FF; --texto:#F2F3F7; --suave:#B4BACB; --tenue:#8C93A6;
+  --linea:rgba(255,255,255,.13); --press:rgba(255,255,255,.07);
 }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html,body{ margin:0; min-height:100%; }
-body{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:calc(48px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom)); font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif; color:var(--texto); -webkit-font-smoothing:antialiased; background:var(--fondo); }
-.logo-o{ display:none !important; }
-@media (prefers-color-scheme:dark){ .logo-c{ display:none !important; } .logo-o{ display:block !important; } }
+html,body{ margin:0; min-height:100%; background:var(--fondo); }
+body{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:calc(48px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom)); font-family:'Lato',-apple-system,BlinkMacSystemFont,sans-serif; color:var(--texto); -webkit-font-smoothing:antialiased; }
 .cuerpo{ width:100%; max-width:480px; }
 .marca{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
-.marca img{ width:60px; height:auto; display:block; margin-bottom:10px; }
-.marca .lugar{ font-size:14px; color:var(--tenue); }
-.marca h1{ font-family:'Fraunces',serif; font-weight:700; font-size:clamp(34px,9vw,44px); line-height:1.05; letter-spacing:-.3px; color:var(--titulo); margin:0; }
-.marca h1::after{ content:""; display:block; width:56px; height:4px; border-radius:2px; background:var(--amarillo); margin-top:14px; }
-.marca p{ margin:6px 0 0; font-size:16px; line-height:1.4; color:var(--suave); }
+.marca img{ width:84px; height:84px; display:block; margin-bottom:12px; }
+.pastilla{ display:inline-block; background:var(--amarillo); color:var(--oscuro); font-size:12px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; padding:4px 12px; border-radius:999px; }
+.marca h1{ font-weight:900; font-style:italic; text-transform:uppercase; font-size:clamp(32px,8.5vw,42px); line-height:1.02; letter-spacing:-.2px; color:var(--titulo); margin:6px 0 0; }
+.marca h1::after{ content:""; display:block; width:64px; height:5px; background:var(--amarillo); margin-top:14px; }
+.marca .lugar{ font-size:15px; font-style:italic; font-weight:700; color:var(--dorado); margin-top:4px; }
+.marca p{ margin:4px 0 0; font-size:16px; line-height:1.4; color:var(--suave); }
 .accesos{ margin-top:28px; border-top:1px solid var(--linea); }
 .acceso{ display:flex; align-items:center; gap:14px; padding:16px 4px; color:inherit; text-decoration:none; border-bottom:1px solid var(--linea); }
 .acceso:hover,.acceso:active{ background:var(--press); }
 .acceso:focus-visible{ outline:2px solid var(--acento); outline-offset:2px; border-radius:8px; }
-.acceso .ic{ width:44px; height:44px; border-radius:10px; flex:none; background:var(--relleno); color:var(--titulo); display:flex; align-items:center; justify-content:center; }
-.acceso .ic svg{ width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.acceso .ic{ width:44px; height:44px; border-radius:12px; flex:none; background:var(--crema); color:var(--azul); display:flex; align-items:center; justify-content:center; }
+.oscuro .acceso .ic{ color:var(--acento); }
+.acceso .ic svg{ width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .acceso .tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
-.acceso h2{ font-size:17px; font-weight:600; line-height:1.25; color:var(--texto); margin:0; }
+.acceso h2{ font-size:17px; font-weight:700; line-height:1.25; color:var(--texto); margin:0; }
 .acceso p{ margin:0; font-size:14px; line-height:1.35; color:var(--tenue); }
 .candado{ flex:none; display:flex; color:var(--tenue); }
 .candado svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
@@ -59,10 +58,11 @@ body{ min-height:100vh; display:flex; align-items:center; justify-content:center
 <body>
 <main class="cuerpo">
   <div class="marca">
-    <img class="logo-c" src="logo.png" alt="Escudo Colegio Von Glumer"><img class="logo-o" src="logo-amarillo.png" alt="Escudo Colegio Von Glumer">
-    <span class="lugar">Cardel, Veracruz</span>
+    <img src="sello.svg" alt="Sello del Colegio Von Glumer">
+    <span class="pastilla">Ciclo escolar 2026-2027</span>
     <h1>Colegio Von Glumer</h1>
-    <p>Ciclo escolar 2026-2027. Elige tu acceso.</p>
+    <span class="lugar">Cardel, Veracruz</span>
+    <p>Elige tu acceso.</p>
   </div>
   <div class="accesos">
   <a class="acceso" href="105e092ad715.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/></svg></span><span class="tx"><h2>Docentes</h2></span><span class="candado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></a>
