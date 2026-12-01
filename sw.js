@@ -1,3 +1,49 @@
-self.addEventListener('install', function () { self.skipWaiting(); });
-self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
-self.addEventListener('fetch', function () {});
+const VERSION = 'vg-20261201-093845';
+const BASE = ['./', 'index.html', 'manifest.webmanifest', 'sello.svg', 'sello-blanco.svg', 'icon-192.png', 'icon-512.png', 'badge-96.png', 'apple-touch-icon.png',
+  'lato-400-normal.woff2', 'lato-700-normal.woff2', 'lato-900-italic.woff2'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+/* Primero internet, para recibir los cambios al momento; sin conexión, la última copia que este dispositivo ya abrió.
+   Las copias para descargar (.bin) y lo de otros sitios (hoja de Google, Firebase) no se guardan. */
+self.addEventListener('fetch', (e) => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('.bin')) return;
+  e.respondWith(
+    fetch(req).then((r) => {
+      if (r.ok) { const copia = r.clone(); caches.open(VERSION).then((c) => c.put(req, copia)); }
+      return r;
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())))
+  );
+});
+
+/* Notificaciones push: el mensaje llega de Firebase con título, texto y las direcciones que abre al tocarla.
+   url abre la pantalla exacta; hecha (solo en tareas) abre la app y la marca como hecha. */
+self.addEventListener('push', (e) => {
+  let p = {};
+  try { p = e.data ? e.data.json() : {}; } catch (err) {}
+  const d = p.data || p, n = p.notification || {};
+  const opciones = { body: d.cuerpo || n.body || '', icon: 'icon-192.png', badge: 'badge-96.png', data: { url: d.url || '', hecha: d.hecha || '' } };
+  if (d.tag) { opciones.tag = d.tag; opciones.renotify = true; }
+  if (d.hecha) opciones.actions = [{ action: 'abrir', title: 'Abrir tarea' }, { action: 'hecha', title: 'Marcar hecha' }];
+  e.waitUntil(self.registration.showNotification(d.titulo || n.title || 'Colegio Von Glumer', opciones));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const datos = e.notification.data || {};
+  const destino = e.action === 'hecha' && datos.hecha ? datos.hecha : datos.url;
+  const url = new URL(destino || './', self.registration.scope).href;
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (l) => {
+    const c = l.find((x) => x.url.startsWith(self.registration.scope));
+    if (!c) return clients.openWindow(url);
+    const ventana = await c.focus().catch(() => c);
+    try { await (ventana || c).navigate(url); } catch (err) { /* un cliente sin control no se puede redirigir: queda enfocado */ }
+  }));
+});
