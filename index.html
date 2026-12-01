@@ -7,13 +7,12 @@
 <link rel="icon" type="image/svg+xml" href="sello.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" id="tema-color" content="#FFFFFF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Von Glumer">
 <title>Colegio Von Glumer</title>
-<script>(function(){var t;try{t=localStorage.getItem('vg-tema')}catch(e){}var m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function p(){document.documentElement.classList.toggle('oscuro',t==='oscuro'||(t!=='claro'&&!!m&&m.matches));}p();if(m&&m.addEventListener)m.addEventListener('change',p);})();</script>
+<script>(function(){var t;try{t=localStorage.getItem('vg-tema')}catch(e){}var m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function p(){var o=t==='oscuro'||(t!=='claro'&&!!m&&m.matches);document.documentElement.classList.toggle('oscuro',o);var c=document.getElementById('tema-color');if(c)c.setAttribute('content',o?'#000000':'#FFFFFF');}p();if(m&&m.addEventListener)m.addEventListener('change',p);})();</script>
 <style>
 @font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url(lato-400-normal.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:italic;font-weight:400;font-display:swap;src:url(lato-400-italic.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url(lato-700-normal.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:italic;font-weight:700;font-display:swap;src:url(lato-700-italic.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:normal;font-weight:900;font-display:swap;src:url(lato-900-normal.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:italic;font-weight:900;font-display:swap;src:url(lato-900-italic.woff2) format('woff2');}
 :root{
@@ -70,5 +69,6 @@ body{ min-height:100vh; display:flex; align-items:center; justify-content:center
   <a class="acceso" href="d4500f562144.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg></span><span class="tx"><h2>Asesoría Operativa</h2></span><span class="candado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></a>
   </div>
 </main>
+<script>if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js');}catch(e){}}</script>
 </body>
 </html>
