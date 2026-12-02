@@ -1,4 +1,4 @@
-const VERSION = 'vg-20261201-234022';
+const VERSION = 'vg-20261202-092134';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'sello.svg', 'sello-blanco.svg', 'icon-192.png', 'icon-512.png', 'badge-96.png', 'apple-touch-icon.png',
   'lato-400-normal.woff2', 'lato-700-normal.woff2', 'lato-900-italic.woff2'];
 
@@ -30,7 +30,7 @@ self.addEventListener('push', (e) => {
   try { p = e.data ? e.data.json() : {}; } catch (err) {}
   const d = p.data || p, n = p.notification || {};
   const opciones = { body: d.cuerpo || n.body || '', icon: 'icon-192.png', badge: 'badge-96.png', data: { url: d.url || '', hecha: d.hecha || '' } };
-  if (d.tag) { opciones.tag = d.tag; opciones.renotify = true; }
+  if (d.tag) opciones.tag = d.tag;
   if (d.hecha) opciones.actions = [{ action: 'abrir', title: 'Abrir tarea' }, { action: 'hecha', title: 'Marcar hecha' }];
   e.waitUntil(self.registration.showNotification(d.titulo || n.title || 'Colegio Von Glumer', opciones));
 });
