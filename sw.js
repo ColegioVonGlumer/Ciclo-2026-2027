@@ -1,4 +1,4 @@
-const VERSION = 'vg-20261202-092134';
+const VERSION = 'vg-20261202-094306';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'sello.svg', 'sello-blanco.svg', 'icon-192.png', 'icon-512.png', 'badge-96.png', 'apple-touch-icon.png',
   'lato-400-normal.woff2', 'lato-700-normal.woff2', 'lato-900-italic.woff2'];
 
@@ -31,7 +31,10 @@ self.addEventListener('push', (e) => {
   const d = p.data || p, n = p.notification || {};
   const opciones = { body: d.cuerpo || n.body || '', icon: 'icon-192.png', badge: 'badge-96.png', data: { url: d.url || '', hecha: d.hecha || '' } };
   if (d.tag) opciones.tag = d.tag;
-  if (d.hecha) opciones.actions = [{ action: 'abrir', title: 'Abrir tarea' }, { action: 'hecha', title: 'Marcar hecha' }];
+  // Formato A (compacta): sin botones. B (detallada): abrir y, en tareas, marcar hecha. C (resumen): un botón para abrirlo.
+  if (d.formato === 'a') opciones.actions = [];
+  else if (d.hecha) opciones.actions = [{ action: 'abrir', title: d.boton || 'Abrir tarea' }, { action: 'hecha', title: 'Marcar hecha' }];
+  else if (d.formato === 'b' || d.formato === 'c') opciones.actions = [{ action: 'abrir', title: d.boton || 'Abrir' }];
   e.waitUntil(self.registration.showNotification(d.titulo || n.title || 'Colegio Von Glumer', opciones));
 });
 
