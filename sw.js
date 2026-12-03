@@ -1,4 +1,4 @@
-const VERSION = 'vg-20261202-165437';
+const VERSION = 'vg-20261203-093836';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'sello.svg', 'sello-blanco.svg', 'icon-192.png', 'icon-512.png', 'badge-96.png', 'apple-touch-icon.png',
   'lato-400-normal.woff2', 'lato-700-normal.woff2', 'lato-900-italic.woff2'];
 
@@ -25,6 +25,23 @@ self.addEventListener('fetch', (e) => {
 
 /* Notificaciones push: el mensaje llega de Firebase con título, texto y las direcciones que abre al tocarla.
    url abre la pantalla exacta; hecha (solo en tareas) abre la app y la marca como hecha. */
+/* Anota cada push que llega a este dispositivo (hora, título, etiqueta; los últimos 30) para saber si un aviso nunca llegó o llegó y no se mostró. Se ve en Ajustes, Notificaciones. */
+function anotarPush(titulo, tag) {
+  return new Promise((fin) => {
+    try {
+      const q = indexedDB.open('vg-push', 1);
+      q.onupgradeneeded = () => q.result.createObjectStore('log', { autoIncrement: true });
+      q.onerror = () => fin();
+      q.onsuccess = () => {
+        const db = q.result, tx = db.transaction('log', 'readwrite'), st = tx.objectStore('log');
+        st.add({ t: Date.now(), titulo, tag });
+        st.count().onsuccess = (ev) => { if (ev.target.result > 30) st.openCursor().onsuccess = (c) => { if (c.target.result) c.target.result.delete(); }; };
+        tx.oncomplete = tx.onerror = tx.onabort = () => { db.close(); fin(); };
+      };
+    } catch (err) { fin(); }
+  });
+}
+
 self.addEventListener('push', (e) => {
   let p = {};
   try { p = e.data ? e.data.json() : {}; } catch (err) {}
@@ -35,7 +52,7 @@ self.addEventListener('push', (e) => {
   if (d.formato === 'a') opciones.actions = [];
   else if (d.hecha) opciones.actions = [{ action: 'abrir', title: d.boton || 'Abrir tarea' }, { action: 'hecha', title: 'Marcar hecha' }];
   else if (d.formato === 'b' || d.formato === 'c') opciones.actions = [{ action: 'abrir', title: d.boton || 'Abrir' }];
-  e.waitUntil(self.registration.showNotification(d.titulo || n.title || 'Colegio Von Glumer', opciones));
+  e.waitUntil(Promise.all([self.registration.showNotification(d.titulo || n.title || 'Colegio Von Glumer', opciones), anotarPush(d.titulo || n.title || '', d.tag || '')]));
 });
 
 self.addEventListener('notificationclick', (e) => {
