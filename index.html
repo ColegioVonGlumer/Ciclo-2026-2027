@@ -7,28 +7,28 @@
 <link rel="icon" type="image/svg+xml" href="sello.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" id="tema-color" content="#FFFFFF">
+<meta name="theme-color" id="tema-color" content="#FBF6EE">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Von Glumer">
 <title>Colegio Von Glumer</title>
-<script>(function(){var t;try{t=localStorage.getItem('vg-tema')}catch(e){}var m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function p(){var o=t==='oscuro'||(t!=='claro'&&!!m&&m.matches);document.documentElement.classList.toggle('oscuro',o);var c=document.getElementById('tema-color');if(c)c.setAttribute('content',o?'#000000':'#FFFFFF');}p();if(m&&m.addEventListener)m.addEventListener('change',p);})();</script>
+<script>(function(){var t;try{t=localStorage.getItem('vg-tema')}catch(e){}var m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function p(){var o=t==='oscuro'||(t!=='claro'&&!!m&&m.matches);document.documentElement.classList.toggle('oscuro',o);var c=document.getElementById('tema-color');if(c)c.setAttribute('content',o?'#060D22':'#FBF6EE');}p();if(m&&m.addEventListener)m.addEventListener('change',p);})();</script>
 <script>(function(){try{if(sessionStorage.getItem('vg-arranque'))return;sessionStorage.setItem('vg-arranque','1');document.documentElement.classList.add('arranque');}catch(e){}})();</script>
 <style>
 @font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url(lato-400-normal.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:italic;font-weight:400;font-display:swap;src:url(lato-400-italic.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url(lato-700-normal.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:italic;font-weight:700;font-display:swap;src:url(lato-700-italic.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:normal;font-weight:900;font-display:swap;src:url(lato-900-normal.woff2) format('woff2');}@font-face{font-family:'Lato';font-style:italic;font-weight:900;font-display:swap;src:url(lato-900-italic.woff2) format('woff2');}
 :root{
   color-scheme:light;
   --azul:#1B3A8C; --oscuro:#0F2260; --amarillo:#F5C518; --dorado:#8B7335; --crema:#FBF6EE;
-  --fondo:#FFFFFF; --relleno:#F4F6FB;
-  --titulo:#1B3A8C; --acento:#1B3A8C; --texto:#1C1C1E; --suave:#4A5163; --tenue:#7C8394;
-  --linea:rgba(15,34,96,.13); --press:rgba(27,58,140,.06);
+  --fondo:#FBF6EE; --relleno:rgba(17,26,46,.05); --hoja:#FFFFFF; --lado:#F4EDE0; --sobre:#FFFFFF;
+  --titulo:#1B3A8C; --acento:#1B3A8C; --tinta:#111A2E; --texto:#1C1C1E; --suave:#4A5163; --tenue:#6B7386;
+  --linea:rgba(17,26,46,.11); --press:rgba(27,58,140,.06);
 }
 .oscuro{
   color-scheme:dark;
   --dorado:#CDB57A; --crema:rgba(255,255,255,.06);
-  --fondo:#000000; --relleno:rgba(255,255,255,.08);
-  --titulo:#AFC3FF; --acento:#9DB8FF; --texto:#F2F3F7; --suave:#B4BACB; --tenue:#8C93A6;
-  --linea:rgba(255,255,255,.13); --press:rgba(255,255,255,.07);
+  --fondo:#060D22; --relleno:rgba(160,185,255,.08); --hoja:#0D1736; --lado:#0A1229; --sobre:#06122a;
+  --titulo:#AFC3FF; --acento:#9DB8FF; --tinta:#EEF2FF; --texto:#EEF2FF; --suave:#C2CBE6; --tenue:#9AA6C8;
+  --linea:rgba(160,185,255,.14); --press:rgba(160,185,255,.08);
 }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html,body{ margin:0; min-height:100%; background:var(--fondo); }
@@ -38,16 +38,16 @@ body{ min-height:100vh; display:flex; align-items:center; justify-content:center
 .sello-p{ width:84px; height:84px; margin-bottom:12px; }
 .sello-p img{ width:100%; height:100%; display:block; }
 html.ar-ver .sello-p{ visibility:hidden; }
-.marca p{ margin:4px 0 0; font-size:20px; font-weight:700; line-height:1.3; color:var(--titulo); }
-.accesos{ margin-top:28px; border-top:1px solid var(--linea); }
-.acceso{ --c:var(--azul); display:flex; align-items:center; gap:14px; padding:16px 4px; color:inherit; text-decoration:none; border-bottom:1px solid var(--linea); position:relative; }
+.marca p{ margin:4px 0 0; font-size:38px; font-weight:400; letter-spacing:-.025em; line-height:1.1; color:var(--tinta); }
+.accesos{ margin-top:28px; }
+.acceso{ --c:var(--azul); display:flex; align-items:center; gap:14px; padding:14px 16px 14px 14px; margin-bottom:12px; color:inherit; text-decoration:none; background:var(--hoja); border:1px solid var(--linea); border-radius:22px; position:relative; }
 .oscuro .acceso{ --c:var(--co); }
-.acceso:hover,.acceso:active{ background:var(--press); }
-.acceso:focus-visible{ outline:2px solid var(--acento); outline-offset:2px; border-radius:8px; }
-.acceso .ic{ width:52px; height:52px; border-radius:14px; flex:none; background:var(--crema); color:var(--c); display:flex; align-items:center; justify-content:center; }
+.acceso:hover,.acceso:active{ background:color-mix(in srgb,var(--c) 7%,var(--hoja)); }
+.acceso:focus-visible{ outline:2px solid var(--acento); outline-offset:2px; }
+.acceso .ic{ width:52px; height:52px; border-radius:16px; flex:none; background:var(--c); color:var(--sobre); display:flex; align-items:center; justify-content:center; }
 .acceso .ic svg{ width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
 .acceso .tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
-.acceso h2{ font-size:18px; font-weight:700; line-height:1.25; color:var(--texto); margin:0; }
+.acceso h2{ font-size:17.5px; font-weight:900; line-height:1.25; color:var(--texto); margin:0; }
 .acceso p{ margin:0; font-size:14px; line-height:1.35; color:var(--tenue); }
 .candado{ flex:none; display:flex; color:var(--tenue); }
 .candado svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
@@ -64,6 +64,16 @@ html.ar-ver .sello-p{ visibility:hidden; }
 @keyframes ai-borla{ 0%,100%{ transform:rotate(7deg); } 50%{ transform:rotate(-7deg); } }
 @keyframes ai-gira{ to{ transform:rotate(360deg); } }
 /* entrada de los renglones cuando termina el arranque */
+@media (min-width:900px){
+  body{ display:block; padding:0; }
+  .cuerpo{ max-width:none; min-height:100vh; display:grid; grid-template-columns:1fr 1fr; }
+  .marca{ position:relative; overflow:hidden; justify-content:center; padding:48px 7vw; }
+  .marca::after{ content:""; position:absolute; right:-140px; bottom:-140px; width:520px; height:520px; background:url(sello.svg) center/contain no-repeat; opacity:.04; pointer-events:none; }
+  .marca p{ font-size:52px; }
+  .sello-p{ width:104px; height:104px; }
+  .accesos{ margin:0; padding:48px 7vw; background:var(--lado); display:flex; flex-direction:column; justify-content:center; }
+  .acceso{ max-width:520px; }
+}
 html.arranque .e{ opacity:0; }
 html.ar-ver .e{ animation:ar-sube .5s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i,0)*.1s + .35s); }
 html.ar-ver .ai-p{ animation:ai-traza .6s ease both; animation-delay:calc(var(--i,0)*.1s + .8s + var(--d,0s)); }
@@ -109,10 +119,10 @@ html.arranque #arranque, html.ar-ver #arranque{ display:block; }
     <p class="e" style="--i:0">Elige tu acceso.</p>
   </div>
   <div class="accesos">
-  <a class="acceso e" style="--i:1;--c:#2D6A4F;--co:#7fe0ab" data-color="#2D6A4F" href="105e092ad715.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ai-p" pathLength="1" d="M12 8v12.5"/><path class="ai-p" pathLength="1" style="--d:.15s" d="M12 8C10 6.4 7 6 4 6.5v12c3-.5 6 0 8 1.5"/><path class="ai-p" pathLength="1" style="--d:.3s" d="M12 8c2-1.6 5-2 8-1.5v12c-3-.5-6 0-8 1.5"/><circle class="ai-n ai-chispa" cx="12" cy="3.6" r="1.6"/></svg></span><span class="tx"><h2>Personal Docente</h2></span><span class="candado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></a>
-  <a class="acceso e" style="--i:2;--c:#8A1F4B;--co:#F0A3C0" data-color="#8A1F4B" href="26429e549bef.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ai-p" pathLength="1" d="M12 4 22 9 12 14 2 9z"/><path class="ai-p" pathLength="1" style="--d:.2s" d="M6 11.6v4.4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.4"/><g class="ai-borla"><path class="ai-p" pathLength="1" style="--d:.4s" d="M22 9v6"/><circle class="ai-n" cx="22" cy="16.2" r="1.3"/></g></svg></span><span class="tx"><h2>Dirección de Nivel</h2></span><span class="candado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></a>
-  <a class="acceso e" style="--i:3;--c:#1B3A8C;--co:#9DB8FF" data-color="#1B3A8C" href="ea51a85693f5.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ai-p" pathLength="1" cx="12" cy="12" r="8.6"/><g class="ai-aguja"><path class="ai-p" pathLength="1" style="--d:.35s" d="M12 6.8l2.3 5.2-2.3 5.2-2.3-5.2z"/></g><circle class="ai-n" cx="12" cy="12" r="1.3"/></svg></span><span class="tx"><h2>Dirección General</h2></span><span class="candado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></a>
-  <a class="acceso e" style="--i:4;--c:#8B6B14;--co:#E0C26A" data-color="#8B6B14" href="d4500f562144.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ai-p" pathLength="1" cx="12" cy="12" r="5"/><g class="ai-gira"><circle class="ai-dientes" cx="12" cy="12" r="8"/></g><circle class="ai-n" cx="12" cy="12" r="1.6"/></svg></span><span class="tx"><h2>Asesoría Operativa</h2></span><span class="candado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></a>
+  <a class="acceso e" style="--i:1;--c:#2D6A4F;--co:#7fe0ab" data-color="#2D6A4F" href="105e092ad715.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ai-p" pathLength="1" d="M12 8v12.5"/><path class="ai-p" pathLength="1" style="--d:.15s" d="M12 8C10 6.4 7 6 4 6.5v12c3-.5 6 0 8 1.5"/><path class="ai-p" pathLength="1" style="--d:.3s" d="M12 8c2-1.6 5-2 8-1.5v12c-3-.5-6 0-8 1.5"/><circle class="ai-n ai-chispa" cx="12" cy="3.6" r="1.6"/></svg></span><span class="tx"><h2>Personal Docente</h2><p>Acceso para el personal docente</p></span><span class="candado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></a>
+  <a class="acceso e" style="--i:2;--c:#8A1F4B;--co:#F0A3C0" data-color="#8A1F4B" href="26429e549bef.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ai-p" pathLength="1" d="M12 4 22 9 12 14 2 9z"/><path class="ai-p" pathLength="1" style="--d:.2s" d="M6 11.6v4.4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.4"/><g class="ai-borla"><path class="ai-p" pathLength="1" style="--d:.4s" d="M22 9v6"/><circle class="ai-n" cx="22" cy="16.2" r="1.3"/></g></svg></span><span class="tx"><h2>Dirección de Nivel</h2><p>Acceso para las directoras de nivel</p></span><span class="candado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></a>
+  <a class="acceso e" style="--i:3;--c:#1B3A8C;--co:#9DB8FF" data-color="#1B3A8C" href="ea51a85693f5.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ai-p" pathLength="1" cx="12" cy="12" r="8.6"/><g class="ai-aguja"><path class="ai-p" pathLength="1" style="--d:.35s" d="M12 6.8l2.3 5.2-2.3 5.2-2.3-5.2z"/></g><circle class="ai-n" cx="12" cy="12" r="1.3"/></svg></span><span class="tx"><h2>Dirección General</h2><p>Acceso para la Dirección General</p></span><span class="candado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></a>
+  <a class="acceso e" style="--i:4;--c:#8B6B14;--co:#E0C26A" data-color="#8B6B14" href="d4500f562144.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ai-p" pathLength="1" cx="12" cy="12" r="5"/><g class="ai-gira"><circle class="ai-dientes" cx="12" cy="12" r="8"/></g><circle class="ai-n" cx="12" cy="12" r="1.6"/></svg></span><span class="tx"><h2>Asesoría Operativa</h2><p>Acceso para Asesoría Operativa</p></span><span class="candado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></a>
   </div>
 </main>
 <script>(function(){
