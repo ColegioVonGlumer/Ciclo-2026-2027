@@ -167,7 +167,6 @@ html.arranque #arranque, html.ar-ver #arranque{ display:block; }
       var c=getComputedStyle(a).getPropertyValue('--c').trim()||'#1B3A8C', f=document.createElement('div');
       f.className='inunda'; f.style.left=(ev.clientX||innerWidth/2)+'px'; f.style.top=(ev.clientY||innerHeight/2)+'px'; f.style.setProperty('--c',a.getAttribute('data-color')||c);
       document.body.appendChild(f); void f.offsetWidth; f.classList.add('on');
-      try{ sessionStorage.setItem('vg-entra',JSON.stringify({c:a.getAttribute('data-color')||c,t:Date.now()})); }catch(e){}
       setTimeout(function(){ location.href=a.getAttribute('href'); },620);
     });
   });
