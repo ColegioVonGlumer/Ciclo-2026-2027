@@ -162,12 +162,13 @@ html.arranque #arranque, html.ar-ver #arranque{ display:block; }
   /* al elegir un acceso, su color inunda la pantalla y la página de la clave lo recoge */
   [].forEach.call(document.querySelectorAll('.acceso'),function(a){
     a.addEventListener('click',function(ev){
-      if(reducido||!anim||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button)return;
+      if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button)return;
       ev.preventDefault();
+      if(reducido||!anim){ location.replace(a.getAttribute('href')); return; }
       var c=getComputedStyle(a).getPropertyValue('--c').trim()||'#1B3A8C', f=document.createElement('div');
       f.className='inunda'; f.style.left=(ev.clientX||innerWidth/2)+'px'; f.style.top=(ev.clientY||innerHeight/2)+'px'; f.style.setProperty('--c',a.getAttribute('data-color')||c);
       document.body.appendChild(f); void f.offsetWidth; f.classList.add('on');
-      setTimeout(function(){ location.href=a.getAttribute('href'); },620);
+      setTimeout(function(){ location.replace(a.getAttribute('href')); },620);
     });
   });
 })();</script>
