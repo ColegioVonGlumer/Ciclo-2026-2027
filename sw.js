@@ -1,4 +1,4 @@
-const VERSION = 'vg-20261205-154650';
+const VERSION = 'vg-20261206-082014';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'sello.svg', 'sello-blanco.svg', 'icon-192.png', 'icon-512.png', 'badge-96.png', 'apple-touch-icon.png',
   'lato-400-normal.woff2', 'lato-700-normal.woff2', 'lato-900-italic.woff2'];
 
@@ -12,15 +12,27 @@ self.addEventListener('activate', (e) => {
 
 /* Primero internet, para recibir los cambios al momento; sin conexión, la última copia que este dispositivo ya abrió.
    Las copias para descargar (.bin) y lo de otros sitios (hoja de Google, Firebase) no se guardan. */
+/* Primero internet, para recibir las correcciones. Sin conexión, o si la red tarda más de 3 s, se abre la copia guardada
+   y la descarga sigue para dejar lista la versión nueva en la próxima apertura. */
 self.addEventListener('fetch', (e) => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('.bin')) return;
-  e.respondWith(
-    fetch(req).then((r) => {
-      if (r.ok) { const copia = r.clone(); caches.open(VERSION).then((c) => c.put(req, copia)); }
-      return r;
-    }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())))
-  );
+  const guardada = () => caches.match(req, { ignoreSearch: true }).then((r) => r || (req.mode === 'navigate' ? caches.match('index.html') : undefined));
+  const red = fetch(req).then((r) => {
+    if (r.ok) { const copia = r.clone(); caches.open(VERSION).then((c) => c.put(req, copia)); }
+    return r;
+  });
+  e.waitUntil(red.catch(() => {}));
+  e.respondWith((async () => {
+    if (self.navigator.onLine === false) { const g = await guardada(); if (g) return g; }
+    const tarde = new Promise((fin) => setTimeout(() => guardada().then(fin), 3000));
+    try {
+      const r = await Promise.race([red, tarde]);
+      return r || await red;
+    } catch (err) {
+      return (await guardada()) || Response.error();
+    }
+  })());
 });
 
 /* Notificaciones push: el mensaje llega de Firebase con título, texto y las direcciones que abre al tocarla.
@@ -46,24 +58,41 @@ self.addEventListener('push', (e) => {
   let p = {};
   try { p = e.data ? e.data.json() : {}; } catch (err) {}
   const d = p.data || p, n = p.notification || {};
-  const opciones = { body: d.cuerpo || n.body || '', icon: 'icon-192.png', badge: 'badge-96.png', data: { url: d.url || '', hecha: d.hecha || '' } };
+  const opciones = { body: d.cuerpo || n.body || '', icon: 'icon-192.png', badge: 'badge-96.png', data: { url: d.url || '', hecha: d.hecha || '', posp: d.posp || '', rapido: d.rapido || '', otro: d.otro || '', tag: d.tag || '' } };
   if (d.tag) opciones.tag = d.tag;
-  // Formato A (compacta): sin botones. B (detallada): abrir y, en tareas, marcar hecha. C (resumen): un botón para abrirlo.
-  if (d.formato === 'a') opciones.actions = [];
+  // Avisos de una tarea con posponer: Marcar hecha, el botón rápido y Otro tiempo (los que quepan en el teléfono).
+  // Si no: A (compacta) sin botones; B (detallada) abrir y, en tareas, marcar hecha; C (resumen) un botón para abrirlo.
+  if (d.posp) opciones.actions = [d.hecha ? { action: 'hecha', title: 'Marcar hecha' } : null, { action: 'rapido', title: d.rapidoTxt || '+1 h' }, { action: 'otro', title: 'Otro tiempo' }]
+    .filter(Boolean).slice(0, Math.min(3, (self.Notification && Notification.maxActions) || 2));
+  else if (d.formato === 'a') opciones.actions = [];
   else if (d.hecha) opciones.actions = [{ action: 'abrir', title: d.boton || 'Abrir tarea' }, { action: 'hecha', title: 'Marcar hecha' }];
   else if (d.formato === 'b' || d.formato === 'c') opciones.actions = [{ action: 'abrir', title: d.boton || 'Abrir' }];
   e.waitUntil(Promise.all([self.registration.showNotification(d.titulo || n.title || 'Colegio Von Glumer', opciones), anotarPush(d.titulo || n.title || '', d.tag || '')]));
 });
 
-self.addEventListener('notificationclick', (e) => {
-  e.notification.close();
-  const datos = e.notification.data || {};
-  const destino = e.action === 'hecha' && datos.hecha ? datos.hecha : datos.url;
+/* el botón rápido pospone sin abrir la aplicación; si no sale, abre la hoja para elegir la hora */
+function pospRapido(datos) {
+  const min = +datos.rapido || 60, hora = new Date(Date.now() + min * 60000);
+  return fetch(datos.posp + '&v=' + min, { mode: 'no-cors' })
+    .then(() => self.registration.showNotification('Pospuesto', { body: 'Te aviso de nuevo a las ' + hora.getHours() + ':' + ('0' + hora.getMinutes()).slice(-2) + '.', icon: 'icon-192.png', badge: 'badge-96.png', tag: datos.tag || 'pospuesto' }))
+    .then(() => new Promise((fin) => setTimeout(fin, 4000)))
+    .then(() => self.registration.getNotifications({ tag: datos.tag || 'pospuesto' }))
+    .then((l) => l.forEach((x) => { if (x.title === 'Pospuesto') x.close(); }))
+    .catch(() => abrir(datos.otro || datos.url));
+}
+function abrir(destino) {
   const url = new URL(destino || './', self.registration.scope).href;
-  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (l) => {
+  return clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (l) => {
     const c = l.find((x) => x.url.startsWith(self.registration.scope));
     if (!c) return clients.openWindow(url);
     const ventana = await c.focus().catch(() => c);
     try { await (ventana || c).navigate(url); } catch (err) { /* un cliente sin control no se puede redirigir: queda enfocado */ }
-  }));
+  });
+}
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const datos = e.notification.data || {};
+  if (e.action === 'rapido' && datos.posp) return e.waitUntil(pospRapido(datos));
+  if (e.action === 'otro' && datos.otro) return e.waitUntil(abrir(datos.otro));
+  e.waitUntil(abrir(e.action === 'hecha' && datos.hecha ? datos.hecha : datos.url));
 });
