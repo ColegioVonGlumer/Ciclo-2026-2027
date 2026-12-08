@@ -1,4 +1,4 @@
-const VERSION = 'vg-20261208-094023';
+const VERSION = 'vg-20261208-094648';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'sello.svg', 'sello-blanco.svg', 'icon-192.png', 'icon-512.png', 'badge-96.png', 'apple-touch-icon.png',
   'lato-400-normal.woff2', 'lato-700-normal.woff2', 'lato-900-italic.woff2'];
 
