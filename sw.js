@@ -1,10 +1,13 @@
-const VERSION = 'vg-20261226-013158';
+const VERSION = 'vg-20261226-032930';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'sello.svg', 'sello-blanco.svg', 'icon-192.png', 'icon-512.png', 'badge-96.png', 'apple-touch-icon.png',
   'lato-400-normal.woff2', 'lato-700-normal.woff2', 'lato-900-italic.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));
 });
+
+/* la página pregunta qué versión hay para avisar cuando la suya ya no es la última */
+self.addEventListener('message', (e) => { if (e.data === 'version' && e.ports[0]) e.ports[0].postMessage(VERSION); });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
